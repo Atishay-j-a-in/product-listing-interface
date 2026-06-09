@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Manrope', sans-serif;
+  --font-display: 'Archivo', sans-serif;
+}
+
+:root {
+  color: #f8fafc;
+  background:
+    radial-gradient(circle at top, rgba(75, 198, 255, 0.12), transparent 32%),
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.06), transparent 22%),
+    linear-gradient(180deg, #090b11 0%, #0b0e15 48%, #06080d 100%);
+  color-scheme: dark;
+  font-family: var(--font-sans);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: inherit;
+  position: relative;
+}
+
+/* Tactile Grain Overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.015;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  letter-spacing: -0.03em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.hero-panel::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: 31px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+  pointer-events: none;
+}
+
+/* Custom Ultra-Smooth Spring Physics Easing */
+.transition-spring {
+  transition-property: all;
+  transition-duration: 500ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Tabular figures for sequence reading */
+.nums-tabular {
+  font-variant-numeric: tabular-nums;
+  font-family: monospace;
+}
+
+/* 3D and Spotlight Border System */
+.product-shell {
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.product-card {
+  transform-style: preserve-3d;
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.product-card > * {
+  transform: translateZ(0);
+}
+
+.product-card h2,
+.product-card p,
+.product-card button,
+.product-card img,
+.product-card span {
+  transform: translateZ(10px);
+}
+
+.product-shell:hover .product-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Highlight Ring for Keyboard Nav */
+*:focus-visible {
+  outline: none;
+  ring: 2px solid #22d3ee;
+  ring-offset: 2px;
+  ring-offset-color: #06080d;
+}
+
+/* Input spin hide */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* Layout Breakpoints */
+@media (max-width: 640px) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .product-card,
+  .product-shell,
+  .product-card h2,
+  .product-card p,
+  .product-card button,
+  .product-card img,
+  .product-card span {
+    transform: none !important;
+  }
+}
